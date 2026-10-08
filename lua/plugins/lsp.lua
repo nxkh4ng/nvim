@@ -49,6 +49,7 @@ return {
 							unusedparams = true,
 							unusedwrite = true,
 							useany = true,
+							ST1000 = false,
 						},
 						directoryFilters = {
 							"-**/node_modules",
