@@ -20,6 +20,7 @@ opt.mouse = "a"
 opt.tabstop = 4
 opt.softtabstop = 4
 opt.shiftwidth = 4
+opt.textwidth = 100
 opt.expandtab = true
 opt.wrap = false
 
@@ -42,6 +43,7 @@ opt.termguicolors = true
 opt.smoothscroll = true
 opt.signcolumn = "yes"
 opt.winborder = "single"
+opt.colorcolumn = "80"
 opt.laststatus = 3
 opt.isfname:append("@-@")
 opt.showmode = false

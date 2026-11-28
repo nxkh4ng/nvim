@@ -48,6 +48,9 @@ return {
 				goto_last = "]H",
 			},
 		})
+		vim.keymap.set("n", "<leader>hp", function()
+			mini_diff.toggle_overlay()
+		end)
 
 		mini_hipatterns.setup({
 			highlighters = { hex_color = mini_hipatterns.gen_highlighter.hex_color() },

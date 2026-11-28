@@ -3,7 +3,7 @@ local map = vim.keymap.set
 -- Others
 map({ "n", "i", "c" }, "<A-z>", "<nop>")
 map("n", "<Esc>", "<cmd>nohlsearch<cr>")
-map("t", "<Esc><Esc>", "<C-\\><C-n>")
+map("t", "<C-]>", "<C-\\><C-n>")
 
 map("n", "J", "mzJ`z")
 map("v", "<leader>y", '"+y')
@@ -41,6 +41,16 @@ map("n", "<leader>tm", function()
 	vim.cmd.vnew()
 	vim.cmd.wincmd("J")
 	vim.api.nvim_win_set_height(0, height_percent)
+	vim.cmd.term()
+	vim.cmd.startinsert()
+end)
+
+-- Open terminal vertical right side
+map("n", "<leader>tv", function()
+	local current_width = vim.api.nvim_win_get_width(0)
+	local height_percent = math.floor(current_width * 30 / 100)
+	vim.cmd.vnew()
+	vim.api.nvim_win_set_width(0, height_percent)
 	vim.cmd.term()
 	vim.cmd.startinsert()
 end)

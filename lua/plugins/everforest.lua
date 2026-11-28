@@ -14,6 +14,7 @@ return {
 			dim_inactive_windows = true,
 
 			on_highlights = function(hl, palette)
+				hl.ColorColumn = { bg = palette.bg5 }
 				hl.CursorLineNr = { fg = palette.green, bold = true }
 				hl.BlinkCmpMenuSelection = { bg = palette.bg_green }
 				hl.SnacksPickerGitStatusUntracked = { fg = palette.grey0 }
