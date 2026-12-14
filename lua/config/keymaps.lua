@@ -9,6 +9,11 @@ map("n", "J", "mzJ`z")
 map("v", "<leader>y", '"+y')
 map("n", "<C-x>", ":!")
 
+-- Clear all multicursors in buffer
+map("n", "<leader>mc", function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end)
+
 -- Center when moving
 map("n", "<C-d>", "<C-d>zz")
 map("n", "<C-u>", "<C-u>zz")
@@ -40,7 +45,7 @@ map("n", "<leader>tm", function()
 	local height_percent = math.floor(current_height * 30 / 100)
 	vim.cmd.vnew()
 	vim.cmd.wincmd("J")
-	vim.api.nvim_win_set_height(0, height_percent)
+	vim.api.nvim_win_resize(0, -1, height_percent)
 	vim.cmd.term()
 	vim.cmd.startinsert()
 end)
@@ -48,15 +53,9 @@ end)
 -- Open terminal vertical right side
 map("n", "<leader>tv", function()
 	local current_width = vim.api.nvim_win_get_width(0)
-	local height_percent = math.floor(current_width * 30 / 100)
+	local width_percent = math.floor(current_width * 30 / 100)
 	vim.cmd.vnew()
-	vim.api.nvim_win_set_width(0, height_percent)
+	vim.api.nvim_win_resize(0, width_percent, -1)
 	vim.cmd.term()
 	vim.cmd.startinsert()
-end)
-
--- Open terminal in tab
-map("n", "<leader>tt", function()
-	vim.cmd.tabnew()
-	vim.cmd.term()
 end)

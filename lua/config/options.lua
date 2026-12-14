@@ -1,59 +1,57 @@
-local opt = vim.opt
-
 -- Global
-vim.g.mapleader = " "
+vim.g.mapleader      = " "
 vim.g.maplocalleader = " "
 vim.g.have_nerd_font = true
 
 -- Basic
-opt.number = true
-opt.cursorline = true
-opt.splitbelow = true
-opt.splitright = true
-opt.scrolloff = 10
-opt.sidescrolloff = 10
-opt.updatetime = 200
-opt.timeoutlen = 500
-opt.mouse = "a"
+vim.o.number        = true
+vim.o.cursorline    = true
+vim.o.splitbelow    = true
+vim.o.splitright    = true
+vim.o.scrolloff     = 10
+vim.o.sidescrolloff = 10
+vim.o.updatetime    = 200
+vim.o.timeoutlen    = 500
+vim.o.mouse         = "a"
 
 -- Indentation
-opt.tabstop = 4
-opt.softtabstop = 4
-opt.shiftwidth = 4
-opt.textwidth = 100
-opt.expandtab = true
-opt.wrap = false
+vim.o.tabstop     = 4
+vim.o.softtabstop = 4
+vim.o.shiftwidth  = 4
+vim.o.textwidth   = 100
+vim.o.expandtab   = true
+vim.o.wrap        = false
 
 -- Search
-opt.ignorecase = true
-opt.smartcase = true
-opt.hlsearch = false
-opt.inccommand = "split"
+vim.o.ignorecase = true
+vim.o.smartcase  = true
+vim.o.hlsearch   = false
+vim.o.inccommand = "split"
 
 -- File handling
-opt.autoread = true
-opt.confirm = true
-opt.undofile = true
-opt.swapfile = false
-opt.backup = false
-opt.undodir = vim.fn.stdpath("data") .. "/undo"
+vim.o.autoread = true
+vim.o.confirm  = true
+vim.o.undofile = true
+vim.o.swapfile = false
+vim.o.backup   = false
+vim.o.undodir  = vim.fn.stdpath("data") .. "/undo"
 
 -- Visual
-opt.termguicolors = true
-opt.smoothscroll = true
-opt.signcolumn = "yes"
-opt.winborder = "single"
-opt.colorcolumn = "80"
-opt.laststatus = 3
-opt.isfname:append("@-@")
-opt.showmode = false
+vim.o.termguicolors = true
+vim.o.smoothscroll  = true
+vim.o.showmode      = false
+vim.o.laststatus    = 3
+vim.o.signcolumn    = "yes"
+vim.o.winborder     = "single"
+vim.o.colorcolumn   = "100"
+-- vim.opt.isfname:append("@-@")
 
 -- Highlight when yanking
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
 	callback = function()
-		vim.hl.on_yank()
+    vim.hl.hl_op()
 	end,
 })
 
@@ -72,9 +70,9 @@ vim.api.nvim_create_autocmd("FileType", {
 		"jsonc",
 	},
 	callback = function()
-		vim.opt_local.expandtab = true
-		vim.opt_local.shiftwidth = 2
-		vim.opt_local.tabstop = 2
+		vim.opt_local.expandtab   = true
+		vim.opt_local.shiftwidth  = 2
+		vim.opt_local.tabstop     = 2
 		vim.opt_local.softtabstop = 2
 	end,
 })
