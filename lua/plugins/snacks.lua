@@ -154,20 +154,13 @@ return {
 			desc = "LSP Workspace Symbols",
 		},
 
-		-- Git
+		-- Lazygit
 		{
-			"<leader>gb",
+			"<leader>lg",
 			function()
-				Snacks.picker.git_branches({ layout = "select" })
+				Snacks.lazygit.open()
 			end,
-			desc = "Git Branches",
-		},
-		{
-			"<leader>gl",
-			function()
-				Snacks.lazygit.log()
-			end,
-			desc = "Lazygit Log",
+			desc = "Lazygit",
 		},
 		{
 			"<leader>gs",
@@ -176,12 +169,35 @@ return {
 			end,
 			desc = "Git Status",
 		},
+
+		-- GitHub CLI
 		{
-			"<leader>lg",
+			"<leader>gi",
 			function()
-				Snacks.lazygit.open()
+				Snacks.picker.gh_issue()
 			end,
-			desc = "Lazygit",
+			desc = "GitHub Issues (open)",
+		},
+		{
+			"<leader>gI",
+			function()
+				Snacks.picker.gh_issue({ state = "all" })
+			end,
+			desc = "GitHub Issues (all)",
+		},
+		{
+			"<leader>gp",
+			function()
+				Snacks.picker.gh_pr()
+			end,
+			desc = "GitHub PRs (open)",
+		},
+		{
+			"<leader>gP",
+			function()
+				Snacks.picker.gh_pr({ state = "all" })
+			end,
+			desc = "GitHub PRs (all)",
 		},
 	},
 }

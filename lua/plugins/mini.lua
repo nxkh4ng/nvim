@@ -2,17 +2,17 @@ return {
 	"nvim-mini/mini.nvim",
 	version = "*",
 	config = function()
-		local mini_surround = require("mini.surround")
+		local mini_surround  = require("mini.surround")
 		local mini_splitjoin = require("mini.splitjoin")
-		local mini_hipatterns = require("mini.hipatterns")
-		local mini_pairs = require("mini.pairs")
-		local mini_ai = require("mini.ai")
-		local mini_diff = require("mini.diff")
+		local mini_pairs     = require("mini.pairs")
+		local mini_ai        = require("mini.ai")
+		local mini_diff      = require("mini.diff")
+		local mini_align     = require("mini.align")
 
 		mini_surround.setup({
 			mappings = {
-				add = "sa", -- in NORMAL and VISUAL mode
-				delete = "sd",
+				add     = "sa", -- in NORMAL and VISUAL mode
+				delete  = "sd",
 				replace = "sr",
 			},
 		})
@@ -20,14 +20,14 @@ return {
 		mini_splitjoin.setup({
 			mappings = {
 				toggle = "",
-				split = "S",
+				split  = "S",
 			},
 		})
 
 		mini_diff.setup({
 			view = {
-				style = "sign",
-				signs = { add = "┃", change = "┃", delete = "┃" },
+				style    = "sign",
+				signs    = { add = "┃", change = "┃", delete = "┃" },
 				priority = 199,
 			},
 			mappings = {
@@ -42,18 +42,21 @@ return {
 				textobject = "gh",
 
 				-- Go to hunk range in corresponding direction
-				goto_first = "[H",
-				goto_prev = "[h",
-				goto_next = "]h",
-				goto_last = "]H",
+        goto_first = "[H",
+        goto_prev  = "[h",
+        goto_next  = "]h",
+        goto_last  = "]H",
 			},
 		})
 		vim.keymap.set("n", "<leader>hp", function()
 			mini_diff.toggle_overlay()
 		end)
 
-		mini_hipatterns.setup({
-			highlighters = { hex_color = mini_hipatterns.gen_highlighter.hex_color() },
+		mini_align.setup({
+			mappings = {
+				start              = "ga",
+				start_with_preview = "gA",
+			},
 		})
 
 		mini_pairs.setup()
