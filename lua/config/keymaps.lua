@@ -1,57 +1,59 @@
-local map = vim.keymap.set
-
 -- Others
-map({ "n", "i", "c" }, "<A-z>", "<nop>")
-map("n", "<Esc>", "<cmd>nohlsearch<cr>")
-map("t", "<C-]>", "<C-\\><C-n>")
+vim.keymap.set({ "n", "i", "c" }, "<A-z>", "<nop>")
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>")
+vim.keymap.set("t", "<C-]>", "<C-\\><C-n>")
 
-map("n", "J", "mzJ`z")
-map("v", "<leader>y", '"+y')
-map("n", "<C-x>", ":!")
+vim.keymap.set("n", "J", "mzJ`z")
+vim.keymap.set("v", "<leader>y", '"+y')
+vim.keymap.set("n", "<C-x>", ":!")
 
 -- Clear all multicursors in buffer
-map("n", "<leader>mc", function()
+vim.keymap.set("n", "<leader>mc", function()
 	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
 end)
 
 -- Center when moving
-map("n", "<C-d>", "<C-d>zz")
-map("n", "<C-u>", "<C-u>zz")
-map("n", "n", "nzzzv")
-map("n", "N", "Nzzzv")
+vim.keymap.set("n", "<C-d>", "<C-d>zz")
+vim.keymap.set("n", "<C-u>", "<C-u>zz")
+vim.keymap.set("n", "n", "nzzzv")
+
+vim.keymap.set("n", "N", "Nzzzv")
 
 -- Move lines
-map("v", "J", ":m '>+1<CR>gv=gv")
-map("v", "K", ":m '<-2<CR>gv=gv")
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
 -- Indent
-map("v", "<", "<gv")
-map("v", ">", ">gv")
+vim.keymap.set("v", "<", "<gv")
+vim.keymap.set("v", ">", ">gv")
 
 -- Split
-map("n", "<C-l>", "<C-w><C-l>")
-map("n", "<C-k>", "<C-w><C-k>")
-map("n", "<C-j>", "<C-w><C-j>")
-map("n", "<C-h>", "<C-w><C-h>")
+vim.keymap.set("n", "<C-l>", "<C-w><C-l>")
+vim.keymap.set("n", "<C-k>", "<C-w><C-k>")
+vim.keymap.set("n", "<C-j>", "<C-w><C-j>")
+
+vim.keymap.set("n", "<C-h>", "<C-w><C-h>")
 
 -- Tabs
-map("n", "<leader>tn", "<cmd>tabnew<cr>")
-map("n", "L", "<cmd>tabnext<cr>")
-map("n", "H", "<cmd>tabprevious<cr>")
+vim.keymap.set("n", "<leader>tn", "<cmd>tabnew<cr>")
+vim.keymap.set("n", "L", "<cmd>tabnext<cr>")
+vim.keymap.set("n", "H", "<cmd>tabprevious<cr>")
 
 -- Open termial below
-map("n", "<leader>tm", function()
+vim.keymap.set("n", "<leader>tm", function()
 	local current_height = vim.api.nvim_win_get_height(0)
+
 	local height_percent = math.floor(current_height * 30 / 100)
 	vim.cmd.vnew()
 	vim.cmd.wincmd("J")
 	vim.api.nvim_win_resize(0, -1, height_percent)
 	vim.cmd.term()
+
 	vim.cmd.startinsert()
 end)
 
 -- Open terminal vertical right side
-map("n", "<leader>tv", function()
+vim.keymap.set("n", "<leader>tv", function()
 	local current_width = vim.api.nvim_win_get_width(0)
 	local width_percent = math.floor(current_width * 30 / 100)
 	vim.cmd.vnew()
